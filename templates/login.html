@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login — My Cool Things</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        {% if success %}
+            <h2>✅ Logged in via {{ provider }}!</h2>
+            <p>Email: {{ email }}</p>
+            <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+        {% else %}
+            <h2>Login with Social Media</h2>
+            <form method="POST">
+                <input type="hidden" name="provider" value="facebook">
+                <button type="submit" class="social-btn fb">Login with Facebook</button>
+            </form>
+            <form method="POST">
+                <input type="hidden" name="provider" value="google">
+                <button type="submit" class="social-btn google">Login with Google</button>
+            </form>
+            <form method="POST">
+                <input type="hidden" name="provider" value="twitter">
+                <button type="submit" class="social-btn twitter">Login with Twitter</button>
+            </form>
+            <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+        {% endif %}
+    </div>
+</body>
+</html>
